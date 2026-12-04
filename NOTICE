@@ -1,0 +1,11 @@
+MiniMax Code for Android (com.mm.ide)
+Copyright (c) 2026 Yhoanes (https://github.com/Yhoanes/minimax-android)
+Created and engineered by Yhoanes. Non-commercial use only; attribution mandatory.
+
+This product bundles and adapts software and open-source components:
+1. MiniMax Code Desktop (@mmx-agent/electron v3.1.23 & @mavis/local-runtime-v2) — MiniMax (https://agent.minimax.io).
+2. Node.js Runtime (v24.22.3 LTS) — Copyright Node.js contributors (MIT License).
+3. Zstandard (libzstd) — Copyright Meta Platforms, Inc. and affiliates (BSD License).
+4. GNU C Library (glibc 2.44 ARM64) & libstdc++6 — Free Software Foundation (LGPL v2.1+ / GPLv3 with GCC Runtime Library Exception).
+5. Bionic Userspace Bootstrap, Ripgrep, Better-SQLite3, Node-PTY & Esbuild — Termux Team / BurntSushi / WiseLibs / Microsoft / Evan Wallace (MIT / BSD / GPLv3).
+6. Shizuku rish Bridge — RikkaApps (Apache License 2.0).

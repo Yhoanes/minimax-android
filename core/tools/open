@@ -1,0 +1,23 @@
+#!/system/bin/sh
+# MiniMax Code Android URL opener shim
+unset LD_PRELOAD
+unset LD_LIBRARY_PATH
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+FILES_DIR="$(cd "$RBIN/../.." && pwd)"
+URL=""
+for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    *) URL="$arg" ;;
+  esac
+done
+[ -z "$URL" ] && URL="$1"
+[ -z "$URL" ] && exit 0
+echo "MM_OPEN_URL=$URL"
+printf '%s\n' "$URL" >> "$FILES_DIR/.open_url_queue" 2>/dev/null || true
+if [ -x /system/bin/am ]; then
+  /system/bin/am broadcast -a com.mm.ide.ACTION_OPEN_URL -p com.mm.ide --es url "$URL" >/dev/null 2>&1 || true
+  /system/bin/am broadcast -a com.mm.ide.ACTION_OPEN_URL -p com.mm.dev --es url "$URL" >/dev/null 2>&1 || true
+  /system/bin/am start -a android.intent.action.VIEW -d "$URL" >/dev/null 2>&1 || true
+fi
+exit 0

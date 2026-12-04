@@ -1,0 +1,5 @@
+Welcome to MiniMax Code for Android (v3.1.23 - Native ARM64)!
+  * Package manager:   pkg update && pkg install <pkg>
+  * MiniMax Code CLI:  mcode --help
+  * Shizuku shell:     rish -c "<command>"
+  * Fix paths:         mm-fix-paths

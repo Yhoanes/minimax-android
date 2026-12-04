@@ -1,0 +1,79 @@
+#!/system/bin/sh
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+RT="$(cd "$RBIN/.." && pwd)"
+FILES_DIR="$(cd "$RT/.." && pwd)"
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
+if ! /system/bin/grep -q "atomics" /proc/cpuinfo 2>/dev/null; then
+  if [ -f "$RT/lib/liblse_compat.so" ]; then
+    export LD_PRELOAD="$RT/lib/liblse_compat.so"
+  fi
+fi
+export HOME="${HOME:-$FILES_DIR}"
+export PREFIX="${PREFIX:-$FILES_DIR/usr}"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export MINIMAX_DATA_DIR="${MINIMAX_DATA_DIR:-$FILES_DIR/.minimax}"
+export MAVIS_DATA_DIR="${MAVIS_DATA_DIR:-$MINIMAX_DATA_DIR}"
+export MM_ANDROID_LAUNCH_SIGNAL="1"
+export NODE_COMPILE_CACHE="${NODE_COMPILE_CACHE:-$FILES_DIR/.cache/v8-compile-cache}"
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export CURL_CA_BUNDLE="${CURL_CA_BUNDLE:-$RT/certs/ca-certificates.crt}"
+export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-$RT/certs/ca-certificates.crt}"
+export SHELL="${SHELL:-$RBIN/bash}"
+export MM_SHELL_PATH="${MM_SHELL_PATH:-$SHELL}"
+export BROWSER="${BROWSER:-$RBIN/xdg-open}"
+
+APP_DIR="$RT/minimax-app"
+
+if [ -f "$APP_DIR/android-preload.mjs" ]; then
+  case "${NODE_OPTIONS:-}" in
+    *android-preload.mjs*) ;;
+    *) export NODE_OPTIONS="--import $APP_DIR/android-preload.mjs${NODE_OPTIONS:+ $NODE_OPTIONS}" ;;
+  esac
+fi
+
+HOST="127.0.0.1"
+PORT="45247"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --host)
+      HOST="$2"
+      shift 2
+      ;;
+    --port)
+      PORT="$2"
+      shift 2
+      ;;
+    --workspace)
+      export MM_SERVER_WORKSPACE="$2"
+      shift 2
+      ;;
+    --token)
+      export MM_SERVER_AUTH_TOKEN="$2"
+      shift 2
+      ;;
+    --no-open)
+      shift
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+export MM_SERVER_WORKSPACE="${MM_SERVER_WORKSPACE:-$FILES_DIR/workspace}"
+
+/system/bin/mkdir -p "$TMPDIR" "$MINIMAX_DATA_DIR" "$MINIMAX_DATA_DIR/bin" "$MINIMAX_DATA_DIR/skills" "$MINIMAX_DATA_DIR/rules" "$NODE_COMPILE_CACHE" 2>/dev/null || true
+
+# Link Bionic ripgrep so @vscode/ripgrep & local-runtime resolve native ARM64 rg directly
+if [ ! -e "$MINIMAX_DATA_DIR/bin/rg" ]; then
+  if [ -x "$RBIN/rg" ]; then
+    /system/bin/ln -sf "$RBIN/rg" "$MINIMAX_DATA_DIR/bin/rg" 2>/dev/null || true
+  elif [ -x "$PREFIX/bin/rg" ]; then
+    /system/bin/ln -sf "$PREFIX/bin/rg" "$MINIMAX_DATA_DIR/bin/rg" 2>/dev/null || true
+  fi
+fi
+
+cd "$APP_DIR" || exit 1
+exec "$RT/bin/node.elf" "$APP_DIR/minimax-serve.cjs" --host "$HOST" --port "$PORT"

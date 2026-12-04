@@ -1,0 +1,19 @@
+#!/system/bin/sh
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+RT="$(cd "$RBIN/.." && pwd)"
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
+if ! /system/bin/grep -q "atomics" /proc/cpuinfo 2>/dev/null; then
+  if [ -f "$RT/lib/liblse_compat.so" ]; then
+    export LD_PRELOAD="$RT/lib/liblse_compat.so"
+  fi
+fi
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$RT/certs/ca-certificates.crt}"
+export NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-$RT/certs/ca-certificates.crt}"
+if [ -f "$RT/minimax-app/android-preload.mjs" ]; then
+  case "${NODE_OPTIONS:-}" in
+    *android-preload.mjs*) ;;
+    *) export NODE_OPTIONS="--import $RT/minimax-app/android-preload.mjs${NODE_OPTIONS:+ $NODE_OPTIONS}" ;;
+  esac
+fi
+exec "$RT/bin/node.elf" "$@"

@@ -1,0 +1,62 @@
+# Build staging & compiled artifacts
+build/*
+!build/tools/
+dist/*
+!dist/.gitkeep
+app/gen/
+web/generated/
+
+# Core archive (>100 MB) is split into <=70 MiB chunks (minimax-core.tar.zst.part-*)
+# for GitHub's 100 MB per-file limit and auto-reassembled by build.py.
+core/*.tar
+core/*.tar.gz
+core/minimax-core.tar.zst
+core/minimax-core.tar.zst.tmp
+!core/minimax-core.tar.zst.part-*
+!core/minimax-core.tar.zst.sha256
+env/bootstrap/*.tar
+env/bootstrap/*.tar.gz
+!env/bootstrap/bootstrap.tar.zst
+
+# Python & Rust build caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+env/rust/*/target/
+tools/rust-bootstrap/target/
+target/
+
+# Logs, temporary & signature files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+*.idsig
+*.apk
+logs/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Sensitive credentials & keystores (NEVER commit signing keys)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pk8
+*.pem
+!env/overlay/etc/tls/cert.pem
+signing.env
+*-signing.env
+keystore.env
+README-*SIGNING*.txt
+LEEME_RESTAURAR_LLAVE.txt
+*.key
+*-token
+.env.local
+
+# Scratch / local workspaces
+scratch/

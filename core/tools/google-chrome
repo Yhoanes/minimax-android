@@ -1,0 +1,40 @@
+#!/system/bin/sh
+# MiniMax Code smart browser shim: supports both headless/CDP Chromium and URL opening.
+RBIN="${0%/*}"; [ "$RBIN" = "$0" ] && RBIN="."; RBIN="$(cd "$RBIN" && pwd)"
+FILES_DIR="$(cd "$RBIN/../.." && pwd)"
+PREFIX="${PREFIX:-$FILES_DIR/usr}"
+HOME="${HOME:-$FILES_DIR}"
+WANT_HEADLESS=0
+for arg in "$@"; do
+  case "$arg" in
+    --headless*|--remote-debugging*|--user-data-dir*|--dump-dom*|--screenshot*|--version|--product-version)
+      WANT_HEADLESS=1
+      break
+      ;;
+  esac
+done
+if [ "$WANT_HEADLESS" = "1" ]; then
+  for cand in "$PREFIX/bin/chromium" "$PREFIX/bin/chromium-browser" "$PREFIX/bin/google-chrome"; do
+    if [ -x "$cand" ]; then
+      export PREFIX HOME
+      if [ -f "$PREFIX/lib/libmm-go-dns.so" ] && [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
+        export LD_PRELOAD="$PREFIX/lib/libmm-go-dns.so:$PREFIX/lib/libtermux-exec.so"
+      elif [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
+        export LD_PRELOAD="$PREFIX/lib/libtermux-exec.so"
+      elif [ -f "$PREFIX/lib/libmm-go-dns.so" ]; then
+        export LD_PRELOAD="$PREFIX/lib/libmm-go-dns.so"
+      else
+        unset LD_PRELOAD
+      fi
+      export LD_LIBRARY_PATH="$PREFIX/lib"
+      export PATH="$PREFIX/bin:$RBIN:$HOME/.local/bin:/system/bin"
+      export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+      export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+      export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+      exec "$cand" --no-sandbox --disable-gpu --disable-dev-shm-usage "$@"
+    fi
+  done
+  echo "chrome: headless/CDP requested but Chromium is not installed in Android userspace. Run: pkg update && pkg install chromium" >&2
+  exit 127
+fi
+exec "$RBIN/xdg-open" "$@"
