@@ -20,11 +20,12 @@
     <code>RSA-4096 GitHub Releases OTA</code>
   </p>
 
-  <p>
-    <a href="https://github.com/Yhoanes/minimax-android/releases/latest"><img src="https://img.shields.io/github/v/release/Yhoanes/minimax-android?style=flat-square&amp;label=Latest%20Release&amp;color=1d8cf8" alt="Latest Release" /></a>
-    <a href="https://github.com/Yhoanes/minimax-android/releases"><img src="https://img.shields.io/github/downloads/Yhoanes/minimax-android/total?style=flat-square&amp;label=Downloads&amp;color=0969da" alt="Total Downloads" /></a>
-    <a href="https://github.com/Yhoanes/antigravity-android-plugins"><img src="https://img.shields.io/badge/Android%20ARM64%20Plugins-17%20Native%20MCP%20Extensions-00b8d9?style=flat-square" alt="Android ARM64 Plugins" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-BY--NC%20(Non--Commercial)-d97706?style=flat-square" alt="Non-Commercial &amp; Mandatory Attribution License" /></a>
+  <!-- arm64-suite-badges -->
+  <p align="center">
+    <a href="https://yhoanes.github.io/minimax-android/"><img src="https://img.shields.io/badge/Website-yhoanes.github.io-5e9eff?style=flat-square&amp;labelColor=0d1117" alt="Official Website" /></a>
+    <a href="https://github.com/Yhoanes/minimax-android/releases/latest"><img src="https://img.shields.io/github/v/release/Yhoanes/minimax-android?label=APK%20Release&amp;color=34d399&amp;labelColor=0d1117&amp;style=flat-square" alt="Latest APK Release" /></a>
+    <a href="https://discord.gg/BuMGkGCtBv"><img src="https://img.shields.io/badge/Discord-ARM64%20%26%20AI%20Lab-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white&amp;labelColor=0d1117" alt="Discord Community" /></a>
+    <a href="https://yhoanes.github.io/#support"><img src="https://img.shields.io/badge/Sponsor-USDT%20%C2%B7%20Binance-4c8dff?style=flat-square&amp;logo=tether&amp;logoColor=white&amp;labelColor=0d1117" alt="Sponsor Project" /></a>
   </p>
 </div>
 
